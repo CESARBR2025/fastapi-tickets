@@ -52,12 +52,12 @@ async def update_ticket(ticket_id: int, data: TicketUpdate):
   
   if data.description is not None:
     updates.append("description = ${}".format(len(values) + 1))
-    values.append(data.title)
+    values.append(data.description)
 
 
   if data.status is not None:
     updates.append("status = ${}".format(len(values) + 1))
-    values.append(data.title)
+    values.append(data.status)
 
   if not updates:
     return {"error": "No se enviaron campos para actualizar"}
